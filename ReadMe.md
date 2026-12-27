@@ -25,11 +25,11 @@
 
 ### 📊 GitHub activity
 
-<img width="100%" src="assets/activity-v2.svg?raw=true" alt="GitHub contribution activity and public repository languages"/>
+<img width="100%" src="https://raw.githubusercontent.com/Yafet-Aklilu/Yafet-Aklilu/refs/heads/main/assets/activity-v2.svg" alt="GitHub contribution activity and public repository languages"/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark-v2.svg?raw=true"/>
-  <img width="100%" src="assets/snake-v2.svg?raw=true" alt="Animated contribution snake"/>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Yafet-Aklilu/Yafet-Aklilu/refs/heads/main/assets/snake-dark-v2.svg"/>
+  <img width="100%" src="https://raw.githubusercontent.com/Yafet-Aklilu/Yafet-Aklilu/refs/heads/main/assets/snake-v2.svg" alt="Animated contribution snake"/>
 </picture>
 
 <img width="100%" src="assets/footer-v2.svg" alt="Thanks for stopping by. Always learning. Always building."/>
