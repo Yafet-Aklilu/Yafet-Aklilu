@@ -12,7 +12,47 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - name: Render black and orange profile artwork
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          from xml.etree import ElementTree as ET
+          
+          root=Path('assets')
+          css='''
+          text{fill:#f5f5f5}
+          .sub{fill:#c4c4c4}.border{stroke:#373737}.panel{fill:#000000}.window{fill:#000000}.muted{fill:#929292}
+          .chip{fill:#111111;stroke:#643718}.accent{fill:#ff963e}.green{fill:#ffad6c}.purple{fill:#ffd2a9}
+          @media(prefers-color-scheme:dark){text{fill:#f5f5f5}.sub{fill:#c4c4c4}.border{stroke:#373737}.panel{fill:#000000}.window{fill:#000000}.muted{fill:#929292}.chip{fill:#111111;stroke:#643718}.accent{fill:#ff963e}.green{fill:#ffad6c}.purple{fill:#ffd2a9}.hero{fill:#000000}.dots{opacity:1}}
+          '''
+          # Use a single invariant black theme, regardless of the viewer's GitHub colour scheme.
+          def restyle(s):
+              s=s.replace('</style>',css+'</style>',1)
+              for a,b in {'#f19b9a':'#ff6c24','#f3ce76':'#ff8a36','#79cda4':'#ffad63','#27b18a':'#ff7b29','#23a38f':'#ff8a36'}.items():
+                  s=s.replace(a,b)
+              return s
+          
+          def save(name,s):
+              ET.fromstring(s)
+              (root/name).write_text(s)
+          
+          hero=restyle((root/'hero-v2.svg').read_text())
+          hero=re.sub(r'<linearGradient id="wash".*?</linearGradient>', '''<radialGradient id="orange-glow"><stop stop-color="#ff7620" stop-opacity=".51"/><stop offset=".48" stop-color="#ff6a00" stop-opacity=".20"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient><clipPath id="heroMask"><rect x="1" y="1" width="958" height="330" rx="15"/></clipPath>''',hero,flags=re.S)
+          hero=re.sub(r'<linearGradient id="name".*?</linearGradient>','<linearGradient id="name" x1="0" x2="1" y1="0" y2=".6"><stop stop-color="#ffb86e"/><stop offset="1" stop-color="#ff681f"/></linearGradient>',hero,flags=re.S)
+          hero=hero.replace('fill="#7096ae" opacity=".32"','fill="#ffffff" opacity=".24"')
+          hero=hero.replace('class="hero border"','class="hero border" fill="#000000"')
+          hero=hero.replace('class="dots"','class="dots" fill-opacity="1"')
+          hero=hero.replace('<rect x="1" y="1" width="958" height="330" rx="15" class="dots"', '''<g clip-path="url(#heroMask)"><circle class="orb orb-a" cx="60" cy="75" r="220" fill="url(#orange-glow)"/><circle class="orb orb-b" cx="495" cy="345" r="235" fill="url(#orange-glow)"/><circle class="orb orb-c" cx="910" cy="24" r="218" fill="url(#orange-glow)"/></g><rect x="1" y="1" width="958" height="330" rx="15" class="dots"''',1)
+          hero=hero.replace('</style>','''.hero{fill:#000000}.name{fill:url(#name)}.dots{opacity:1}.orb{animation:floatGlow 9s ease-in-out infinite alternate}.orb-b{animation-delay:-3s}.orb-c{animation-delay:-6s}@keyframes floatGlow{0%{opacity:.58;transform:translate(-8px,0)}100%{opacity:1;transform:translate(12px,9px)}}@media(prefers-reduced-motion:reduce){.orb{animation:none!important}} </style>''',1)
+          save('hero-v3.svg',hero)
+          save('terminal-v3.svg',restyle((root/'terminal-v2.svg').read_text()))
+          for stem in ['work-ourmoment','work-bekurguide','work-gebeta']:
+              save(stem+'-v3.svg',restyle((root/(stem+'.svg')).read_text()))
+          footer=restyle((root/'footer-v2.svg').read_text()).replace('#b9dce9','#ff7a1a').replace('#c5b6eb','#a94000').replace('opacity=".42"','opacity=".16"').replace('opacity=".45"','opacity=".23"')
+          save('footer-v3.svg',footer)
+          PY
       - name: Generate live GitHub dashboard
         env:
           GH_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
@@ -73,7 +113,7 @@ jobs:
           stats=[(f"{cal['totalContributions']:,}",'Contributions · last 365 days'),(str(current),'Current streak · days'),(str(longest),'Longest streak · days'),(str(sum(bool(n) for _,n in days)),'Active days · last 365 days'),(str(repo_count),'Public original repositories'),(str(years),'Years on GitHub')]
           def text(x,y,s,size=14,style='',weight=400,extras=''):
               return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" class="{style}" {extras}>{escape(str(s))}</text>'
-          parts=['<svg xmlns="http://www.w3.org/2000/svg" width="960" height="318" viewBox="0 0 960 318"><style>text{font-family:system-ui,-apple-system,Segoe UI,Arial;fill:#253449}.muted{fill:#687991}.panel{fill:#fff;stroke:#dbe4ef}.tile{fill:#f0f5ff;stroke:#dfe8f6}.track{fill:#e6edf7}@media(prefers-color-scheme:dark){text{fill:#e6edf9}.muted{fill:#a1b3cb}.panel{fill:#172131;stroke:#344158}.tile{fill:#23334b;stroke:#344158}.track{fill:#344158}}</style><rect class="panel" x="1" y="1" width="958" height="316" rx="14"/>']
+          parts=['<svg xmlns="http://www.w3.org/2000/svg" width="960" height="318" viewBox="0 0 960 318"><style>text{font-family:system-ui,-apple-system,Segoe UI,Arial;fill:#f5f5f5}.muted{fill:#bdbdbd}.panel{fill:#000000;stroke:#373737}.tile{fill:#000000;stroke:#4c3324}.track{fill:#242424}</style><rect class="panel" x="1" y="1" width="958" height="316" rx="14"/>']
           parts += [text(25,36,'GitHub activity',23,weight=750), text(25,56,f'Last 365 days · updated {today}',11,'muted')]
           for i,(number,label) in enumerate(stats):
               x=25+(i%2)*246; y=76+i//2*74
@@ -85,24 +125,24 @@ jobs:
           for i,(name,(amount,color)) in enumerate(ranked):
               y=91+i*41
               pct=amount/total*100 if total else 0
-              parts.extend([text(544,y,name,13,weight=600),text(934,y,f'{pct:.1f}%',12,'muted',extras='text-anchor="end"'),f'<rect x="544" y="{y+9}" width="390" height="8" rx="4" class="track"/><rect x="544" y="{y+9}" width="{390*pct/100:.2f}" height="8" rx="4" fill="{escape(color)}"/>'])
+              parts.extend([text(544,y,name,13,weight=600),text(934,y,f'{pct:.1f}%',12,'muted',extras='text-anchor="end"'),f'<rect x="544" y="{y+9}" width="390" height="8" rx="4" class="track"/><rect x="544" y="{y+9}" width="{390*pct/100:.2f}" height="8" rx="4" fill="#ff832c"/>'])
           parts.append('</svg>')
-          Path('assets/activity-v2.svg').write_text(''.join(parts))
+          Path('assets/activity-v3.svg').write_text(''.join(parts))
           PY
       - name: Generate contribution snake
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: Yafet-Aklilu
           outputs: |
-            assets/snake-v2.svg?color_snake=#7b75c8&color_dots=#ebf2f8,#c6e9dc,#9ad6c3,#62b9af,#438fa0
-            assets/snake-dark-v2.svg?palette=github-dark&color_snake=#aab5ff
+            assets/snake-v3.svg?color_snake=#ffb767&color_dots=#000000,#4c2307,#994609,#e46f14,#ff9b38
+            assets/snake-dark-v3.svg?color_snake=#ffb767&color_dots=#000000,#4c2307,#994609,#e46f14,#ff9b38
         env:
           GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
       - name: Commit updated profile images
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/activity-v2.svg assets/snake-v2.svg assets/snake-dark-v2.svg
+          git add assets/hero-v3.svg assets/terminal-v3.svg assets/work-ourmoment-v3.svg assets/work-bekurguide-v3.svg assets/work-gebeta-v3.svg assets/footer-v3.svg assets/activity-v3.svg assets/snake-v3.svg assets/snake-dark-v3.svg
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh GitHub profile activity"
           git push
