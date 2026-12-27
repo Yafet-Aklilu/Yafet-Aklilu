@@ -1,0 +1,68 @@
+name: Refresh profile metrics
+
+on:
+  schedule:
+    # 06:17 in Addis Ababa (UTC+3)
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-metrics
+  cancel-in-progress: false
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Generate GitHub dashboard
+        uses: lowlighter/metrics@latest
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: Yafet-Aklilu
+          template: classic
+          filename: assets/metrics.svg
+          output_action: commit
+          committer_token: ${{ github.token }}
+          committer_message: "chore: refresh profile metrics [Skip GitHub Action]"
+          config_timezone: Africa/Addis_Ababa
+          config_display: columns
+          config_animations: "no"
+          config_base64: "yes"
+          base: activity, repositories
+          repositories_forks: "no"
+          repositories_skipped: Yafet-Aklilu/Yafet-Aklilu
+
+          # Contribution landscape
+          plugin_isocalendar: "yes"
+          plugin_isocalendar_duration: full-year
+
+          # Languages (repository composition, not claimed expertise)
+          plugin_languages: "yes"
+          plugin_languages_limit: 6
+          plugin_languages_details: percentage
+          plugin_languages_indepth: "no"
+
+          # Lines added/removed (compact summary)
+          plugin_lines: "yes"
+          plugin_lines_sections: base
+
+          # Coding patterns, based on recent activity
+          plugin_habits: "yes"
+          plugin_habits_days: 30
+          plugin_habits_from: 200
+          plugin_habits_facts: "yes"
+          plugin_habits_charts: "yes"
+          plugin_habits_charts_type: graph
+          plugin_habits_languages_limit: 0
+
+          # Unlocked achievements only
+          plugin_achievements: "yes"
+          plugin_achievements_threshold: C
+          plugin_achievements_display: compact
+          plugin_achievements_limit: 6
+
+          plugins_errors_fatal: "no"
