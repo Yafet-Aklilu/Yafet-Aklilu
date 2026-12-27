@@ -1,49 +1,37 @@
-<!-- Profile of Yafet Aklilu | Generated statistics: lowlighter/metrics -->
+<div align="center">
 
-<p align="center">
-  <img src="assets/profile.svg" alt="Yafet Aklilu — Developer meets Designer" width="100%">
-</p>
+<img width="100%" src="assets/hero-v2.svg" alt="Yafet Aklilu — full-stack developer and digital creative based in Addis Ababa"/>
 
-<p align="center">
-  <a href="https://portfolio-blush-theta-asm9uz4bzh.vercel.app/">Portfolio ↗</a>
-  &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/yafet-aklilu-559a3432b/">LinkedIn ↗</a>
-  &nbsp;·&nbsp;
-  <a href="mailto:yafetaklilu420@gmail.com">Email ↗</a>
-</p>
+[![Portfolio](https://img.shields.io/badge/Portfolio-6476C5?style=flat-square&logo=vercel&logoColor=white)](https://portfolio-blush-theta-asm9uz4bzh.vercel.app/) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yafet-aklilu-559a3432b/) [![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:yafet.aklilu0@gmail.com) ![Profile views](https://komarev.com/ghpvc/?username=Yafet-Aklilu&style=flat-square&color=7c9bd1)
 
-### Design with purpose. Build with intent.
+<img width="100%" src="assets/terminal-v2.svg" alt="About Yafet — software engineering, web apps, mobile apps, and interface design"/>
 
-I'm **Yafet**, a software engineering student and developer based in Addis Ababa, Ethiopia. I build web and mobile products at the intersection of engineering, design and everyday problems.
+### 🛠️ Toolbox
 
-My sweet spot is turning an idea into an actual product — from the first Figma frame to the last deployment. I'm especially interested in mobile experiences, product design and practical AI integrations.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react,nextjs,ts,js,tailwind,laravel,php,nodejs,figma,py,django,postgres,mysql,git,github,vercel&amp;perline=8&amp;theme=dark"/>
+  <img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,tailwind,laravel,php,nodejs,figma,py,django,postgres,mysql,git,github,vercel&amp;perline=8&amp;theme=light" alt="React, Next.js, TypeScript, JavaScript, Tailwind CSS, Laravel, PHP, Node.js, Figma, Python, Django, PostgreSQL, MySQL, Git, GitHub, Vercel"/>
+</picture>
 
-### Selected work
+### 🚀 Selected work
 
-| Project | What it is |
-| :--- | :--- |
-| [OurMoment](https://ourmoment.one) · [Mobile](https://github.com/Yafet-Aklilu/our-moment-mobile) | Personalized digital experiences, gifts and invitations. |
-| [Gebeta Mobile](https://github.com/Yafet-Aklilu/gebeta-mobile) | Mobile experiences for restaurant operations. |
-| [Delala](https://github.com/Yafet-Aklilu/Delala-Django) | A web project bringing together frontend and backend development. |
-| [Student Score Prediction](https://github.com/Yafet-Aklilu/StudentScorePredictionMl) | An applied machine learning experiment. |
+<a href="https://ourmoment.one/"><img width="49%" src="assets/work-ourmoment.svg" alt="OurMoment — personalised digital moments and wedding invitations"/></a>
+<a href="https://bekurguide.com/"><img width="49%" src="assets/work-bekurguide.svg" alt="BekurGuide — discover places and events in Addis Ababa"/></a>
 
-More recently, I've also been working on **BekurGuide**, an Addis Ababa city discovery platform, and experimenting with multiplayer logic games.
+<a href="https://gebeta.one/"><img width="49%" src="assets/work-gebeta.svg" alt="Gebeta — mobile experiences for restaurant operations"/></a>
+<a href="https://portfolio-blush-theta-asm9uz4bzh.vercel.app/"><img width="49%" src="assets/work-portfolio.svg" alt="Personal portfolio — creative development, UI/UX and design"/></a>
 
-### Toolkit
+[Delala](https://github.com/Yafet-Aklilu/Delala-Django) · [Student Score Prediction](https://github.com/Yafet-Aklilu/StudentScorePredictionMl) · [More repositories](https://github.com/Yafet-Aklilu?tab=repositories)
 
-**Interfaces:** React · Next.js · React Native · TypeScript · Tailwind CSS  
-**Systems:** Laravel · Node.js · REST APIs · SQL  
-**Design:** Figma · GSAP · UI/UX · Creative direction  
-**Exploring:** AI integrations · Intelligent products · Mobile-first experiences
+### 📊 GitHub activity
 
-### GitHub in motion
+<img width="100%" src="assets/activity-v2.svg" alt="GitHub contribution activity and public repository languages"/>
 
-<p align="center">
-  <img src="assets/metrics.svg" alt="GitHub activity, isometric contribution calendar, code changes, languages, coding habits and achievements" width="100%">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark-v2.svg"/>
+  <img width="100%" src="assets/snake-v2.svg" alt="Animated contribution snake"/>
+</picture>
 
-<sub>Automatically generated using <a href="https://github.com/lowlighter/metrics">lowlighter/metrics</a>. Based on GitHub data, not manual statistics.</sub>
+<img width="100%" src="assets/footer-v2.svg" alt="Thanks for stopping by. Always learning. Always building."/>
 
----
-
-<p align="center"><sub>Always building. Occasionally sleeping.</sub></p>
+</div>
