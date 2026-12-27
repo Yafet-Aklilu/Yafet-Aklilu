@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 89" width="960" height="89" role="img">
+<defs></defs><style>
+text{font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;fill:#253449}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}
+.sub{fill:#65748b} .border{stroke:#d9e3f2} .panel{fill:#fff} .window{fill:#f5f8fc} .muted{fill:#8190a6} .chip{fill:#f7fbff;stroke:#d5e7f1} .accent{fill:#4f70c9} .green{fill:#087d68} .purple{fill:#7952b3}
+@media(prefers-color-scheme:dark){text{fill:#e5edf9} .sub{fill:#a6b5ce} .border{stroke:#344158} .panel{fill:#172131} .window{fill:#202c3f} .muted{fill:#91a2bd} .chip{fill:#23334b;stroke:#435c73} .accent{fill:#a0b8ff} .green{fill:#72d9bb} .purple{fill:#c0a3fc} .hero{fill:#172a3e} .dots{opacity:.12}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+text{fill:#f5f5f5}
+.sub{fill:#c4c4c4}.border{stroke:#373737}.panel{fill:#000000}.window{fill:#000000}.muted{fill:#929292}
+.chip{fill:#111111;stroke:#643718}.accent{fill:#ff963e}.green{fill:#ffad6c}.purple{fill:#ffd2a9}
+@media(prefers-color-scheme:dark){text{fill:#f5f5f5}.sub{fill:#c4c4c4}.border{stroke:#373737}.panel{fill:#000000}.window{fill:#000000}.muted{fill:#929292}.chip{fill:#111111;stroke:#643718}.accent{fill:#ff963e}.green{fill:#ffad6c}.purple{fill:#ffd2a9}.hero{fill:#000000}.dots{opacity:1}}
+</style><rect x="1" y="1" width="958" height="87" rx="13" class="window border" /><path d="M1 38 Q120 6 240 35 T480 35 T720 35 T959 35 V87 H1Z" fill="#ff7a1a" opacity=".16"/><path d="M1 57 Q120 26 240 52 T480 52 T720 52 T959 52 V87 H1Z" fill="#a94000" opacity=".23"/><text x="480" y="47" font-size="18" font-weight="700" class="" text-anchor="middle">Thanks for stopping by.</text><text x="480" y="69" font-size="12" font-weight="500" class="sub" text-anchor="middle">Always learning. Always building.</text></svg>
