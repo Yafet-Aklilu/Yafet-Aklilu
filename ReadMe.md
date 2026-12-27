@@ -2,7 +2,7 @@
 
 <img width="100%" src="assets/hero-v2.svg" alt="Yafet Aklilu — full-stack developer and digital creative based in Addis Ababa"/>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-6476C5?style=flat-square&logo=vercel&logoColor=white)](https://portfolio-blush-theta-asm9uz4bzh.vercel.app/) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yafet-aklilu-559a3432b/) [![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:yafet.aklilu0@gmail.com) ![Profile views](https://komarev.com/ghpvc/?username=Yafet-Aklilu&style=flat-square&color=7c9bd1)
+[🌐 Portfolio](https://portfolio-blush-theta-asm9uz4bzh.vercel.app/) · [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yafet-aklilu-559a3432b/) [![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:yafetaklilu420@gmail.com) ![Profile views](https://komarev.com/ghpvc/?username=Yafet-Aklilu&style=flat-square&color=7c9bd1)
 
 <img width="100%" src="assets/terminal-v2.svg" alt="About Yafet — software engineering, web apps, mobile apps, and interface design"/>
 
@@ -25,11 +25,11 @@
 
 ### 📊 GitHub activity
 
-<img width="100%" src="assets/activity-v2.svg" alt="GitHub contribution activity and public repository languages"/>
+<img width="100%" src="assets/activity-v2.svg?raw=true" alt="GitHub contribution activity and public repository languages"/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark-v2.svg"/>
-  <img width="100%" src="assets/snake-v2.svg" alt="Animated contribution snake"/>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark-v2.svg?raw=true"/>
+  <img width="100%" src="assets/snake-v2.svg?raw=true" alt="Animated contribution snake"/>
 </picture>
 
 <img width="100%" src="assets/footer-v2.svg" alt="Thanks for stopping by. Always learning. Always building."/>
