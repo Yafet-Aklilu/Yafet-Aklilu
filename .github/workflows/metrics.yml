@@ -1,68 +1,108 @@
 name: Refresh profile metrics
-
 on:
-  schedule:
-    # 06:17 in Addis Ababa (UTC+3)
-    - cron: "17 3 * * *"
   workflow_dispatch:
-
+  schedule:
+    - cron: "23 21 * * *"
 permissions:
   contents: write
-
 concurrency:
   group: profile-metrics
   cancel-in-progress: false
-
 jobs:
-  metrics:
+  refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
     steps:
-      - name: Generate GitHub dashboard
-        uses: lowlighter/metrics@latest
+      - uses: actions/checkout@v4
+      - name: Generate live GitHub dashboard
+        env:
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
+          GH_LOGIN: Yafet-Aklilu
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, datetime as d
+          from pathlib import Path
+          from html import escape
+          today = d.datetime.now(d.timezone.utc).date()
+          start = today - d.timedelta(days=364)
+          query = """query($login:String!, $from:DateTime!, $to:DateTime!, $cursor:String) {
+            user(login:$login) {
+              createdAt
+              contributionsCollection(from:$from,to:$to) {
+                contributionCalendar { totalContributions weeks { contributionDays {date contributionCount} } }
+              }
+              repositories(first:100, after:$cursor, privacy:PUBLIC, ownerAffiliations:OWNER, isFork:false) {
+                totalCount pageInfo { hasNextPage endCursor }
+                nodes { languages(first:20,orderBy:{field:SIZE,direction:DESC}) { edges {size node{name color}} } }
+              }
+            }
+          }"""
+          def fetch(cursor=None):
+              variables = dict(login=os.environ['GH_LOGIN'], from_=str(start)+'T00:00:00Z', to=str(today)+'T23:59:59Z', cursor=cursor)
+              variables['from'] = variables.pop('from_')
+              req=urllib.request.Request('https://api.github.com/graphql', data=json.dumps(dict(query=query,variables=variables)).encode(), headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Type':'application/json','User-Agent':'profile-dashboard'})
+              with urllib.request.urlopen(req, timeout=45) as response: result=json.load(response)
+              if result.get('errors'): raise RuntimeError(result['errors'])
+              return result['data']['user']
+          user=fetch()
+          cal=user['contributionsCollection']['contributionCalendar']
+          days=sorted((x['date'],x['contributionCount']) for week in cal['weeks'] for x in week['contributionDays'] if str(start)<=x['date']<=str(today))
+          longest=run=0
+          for date,count in days:
+              run=run+1 if count else 0
+              longest=max(longest,run)
+          recent=days[:-1] if days and days[-1][0]==str(today) and not days[-1][1] else days
+          current=0
+          for date,count in reversed(recent):
+              if not count: break
+              current+=1
+          languages={}
+          repos=user['repositories']
+          repo_count=repos['totalCount']
+          while True:
+              for repo in repos['nodes']:
+                  for edge in repo['languages']['edges']:
+                      name=edge['node']['name']
+                      saved=languages.setdefault(name,[0,edge['node']['color'] or '#94a3b8'])
+                      saved[0]+=edge['size']
+              if not repos['pageInfo']['hasNextPage']: break
+              repos=fetch(repos['pageInfo']['endCursor'])['repositories']
+          ranked=sorted(languages.items(), key=lambda kv: -kv[1][0])[:5]
+          total=sum(x[0] for x in languages.values())
+          created=d.date.fromisoformat(user['createdAt'][:10])
+          years=max(0,today.year-created.year-((today.month,today.day)<(created.month,created.day)))
+          stats=[(f"{cal['totalContributions']:,}",'Contributions · last 365 days'),(str(current),'Current streak · days'),(str(longest),'Longest streak · days'),(str(sum(bool(n) for _,n in days)),'Active days · last 365 days'),(str(repo_count),'Public original repositories'),(str(years),'Years on GitHub')]
+          def text(x,y,s,size=14,style='',weight=400,extras=''):
+              return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" class="{style}" {extras}>{escape(str(s))}</text>'
+          parts=['<svg xmlns="http://www.w3.org/2000/svg" width="960" height="318" viewBox="0 0 960 318"><style>text{font-family:system-ui,-apple-system,Segoe UI,Arial;fill:#253449}.muted{fill:#687991}.panel{fill:#fff;stroke:#dbe4ef}.tile{fill:#f0f5ff;stroke:#dfe8f6}.track{fill:#e6edf7}@media(prefers-color-scheme:dark){text{fill:#e6edf9}.muted{fill:#a1b3cb}.panel{fill:#172131;stroke:#344158}.tile{fill:#23334b;stroke:#344158}.track{fill:#344158}}</style><rect class="panel" x="1" y="1" width="958" height="316" rx="14"/>']
+          parts += [text(25,36,'GitHub activity',23,weight=750), text(25,56,f'Last 365 days · updated {today}',11,'muted')]
+          for i,(number,label) in enumerate(stats):
+              x=25+(i%2)*246; y=76+i//2*74
+              parts.append(f'<rect class="tile" x="{x}" y="{y}" width="232" height="63" rx="9"/>')
+              parts.extend([text(x+13,y+27,number,24,weight=750),text(x+13,y+47,label,11,'muted')])
+          parts.append(text(544,36,'Top languages',20,weight=700))
+          parts.append(text(544,56,'By code size · public, non-fork repositories',11,'muted'))
+          if not ranked: parts.append(text(544,106,'No public language data available.',14,'muted'))
+          for i,(name,(amount,color)) in enumerate(ranked):
+              y=91+i*41
+              pct=amount/total*100 if total else 0
+              parts.extend([text(544,y,name,13,weight=600),text(934,y,f'{pct:.1f}%',12,'muted',extras='text-anchor="end"'),f'<rect x="544" y="{y+9}" width="390" height="8" rx="4" class="track"/><rect x="544" y="{y+9}" width="{390*pct/100:.2f}" height="8" rx="4" fill="{escape(color)}"/>'])
+          parts.append('</svg>')
+          Path('assets/activity-v2.svg').write_text(''.join(parts))
+          PY
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@v3
         with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: Yafet-Aklilu
-          template: classic
-          filename: assets/metrics.svg
-          output_action: commit
-          committer_token: ${{ github.token }}
-          committer_message: "chore: refresh profile metrics [Skip GitHub Action]"
-          config_timezone: Africa/Addis_Ababa
-          config_display: columns
-          config_animations: "no"
-          config_base64: "yes"
-          base: activity, repositories
-          repositories_forks: "no"
-          repositories_skipped: Yafet-Aklilu/Yafet-Aklilu
-
-          # Contribution landscape
-          plugin_isocalendar: "yes"
-          plugin_isocalendar_duration: full-year
-
-          # Languages (repository composition, not claimed expertise)
-          plugin_languages: "yes"
-          plugin_languages_limit: 6
-          plugin_languages_details: percentage
-          plugin_languages_indepth: "no"
-
-          # Lines added/removed (compact summary)
-          plugin_lines: "yes"
-          plugin_lines_sections: base
-
-          # Coding patterns, based on recent activity
-          plugin_habits: "yes"
-          plugin_habits_days: 30
-          plugin_habits_from: 200
-          plugin_habits_facts: "yes"
-          plugin_habits_charts: "yes"
-          plugin_habits_charts_type: graph
-          plugin_habits_languages_limit: 0
-
-          # Unlocked achievements only
-          plugin_achievements: "yes"
-          plugin_achievements_threshold: C
-          plugin_achievements_display: compact
-          plugin_achievements_limit: 6
-
-          plugins_errors_fatal: "no"
+          github_user_name: Yafet-Aklilu
+          outputs: |
+            assets/snake-v2.svg?color_snake=#7b75c8&color_dots=#ebf2f8,#c6e9dc,#9ad6c3,#62b9af,#438fa0
+            assets/snake-dark-v2.svg?palette=github-dark&color_snake=#aab5ff
+        env:
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
+      - name: Commit updated profile images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/activity-v2.svg assets/snake-v2.svg assets/snake-dark-v2.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh GitHub profile activity"
+          git push
