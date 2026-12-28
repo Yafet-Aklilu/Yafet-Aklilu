@@ -8,7 +8,7 @@
 
 ### 🛠️ Toolbox
 
-<img width="552" src="assets/toolbox-v3.svg" alt="React, Laravel, Vue, Node.js, Next.js, PHP, GSAP, Swift"/>
+<img width="552" src="assets/toolbox-v4.svg" alt="React, Laravel, Vue, Node.js, Next.js, PHP, GSAP, Swift, MySQL, Git, GitHub, Tailwind CSS, React Native, Expo"/>
 
 ### 🚀 Selected work
 
@@ -26,6 +26,6 @@
 
 <img width="100%" src="https://raw.githubusercontent.com/Yafet-Aklilu/Yafet-Aklilu/refs/heads/main/assets/snake-v3.svg" alt="Animated orange contribution snake"/>
 
-<img width="100%" src="assets/footer-v3.svg" alt="Thanks for stopping by. Always learning. Always building."/>
+<img width="100%" src="assets/footer-v4.svg" alt="Thanks for stopping by. Always learning. Always building."/>
 
 </div>
