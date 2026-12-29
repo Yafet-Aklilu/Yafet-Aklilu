@@ -8,7 +8,7 @@
 
 ### 🛠️ Toolbox
 
-<img width="552" src="assets/toolbox-v4.svg" alt="React, Laravel, Vue, Node.js, Next.js, PHP, GSAP, Swift, MySQL, Git, GitHub, Tailwind CSS, React Native, Expo"/>
+<img width="552" src="assets/toolbox-v5.svg" alt="React, Laravel, Vue, Node.js, Next.js, PHP, GSAP, Swift, MySQL, Git, GitHub, Tailwind CSS, React Native, Expo, TypeScript, Python"/>
 
 ### 🚀 Selected work
 
