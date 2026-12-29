@@ -13,7 +13,7 @@
 ### 🚀 Selected work
 
 <a href="https://delala-blush.vercel.app/"><img width="49%" src="assets/work-delala-v3.svg" alt="Delala — real estate rentals without the middleman"/></a>
-<a href="https://bekurguide.com/"><img width="49%" src="assets/work-bekurguide-v3.svg" alt="BekurGuide — discover places and events in Addis Ababa"/></a>
+<a href="https://melash.et/"><img width="49%" src="assets/work-melash-v4.svg" alt="Melash — missed-call SMS automation and customer follow-ups"/></a>
 
 <a href="https://gebeta.one/"><img width="49%" src="assets/work-gebeta-v3.svg" alt="Gebeta — mobile experiences for restaurant operations"/></a>
 <a href="https://ourmoment.one/"><img width="49%" src="assets/work-ourmoment-v3.svg" alt="OurMoment — personalised digital moments and wedding invitations"/></a>
